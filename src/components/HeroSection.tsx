@@ -2,7 +2,14 @@
 
 import React from "react";
 import Image from "next/image";
-import { CalendarClock, ChefHat, MapPin, UtensilsCrossed } from "lucide-react";
+import {
+  CalendarClock,
+  ChefHat,
+  MapPin,
+  Users,
+  UtensilsCrossed,
+} from "lucide-react";
+import { KITCHEN_WHATSAPP_GROUP_LINK } from "@/data/menu";
 import { useKitchen } from "@/context/KitchenContext";
 
 export function HeroSection() {
@@ -44,24 +51,39 @@ export function HeroSection() {
             </p>
 
             {/* Primary CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <a
-                href="#menu"
-                id="hero-order-menu-btn"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-olive hover:bg-olive-deep text-cream font-extrabold text-base shadow-md hover:shadow-lg transition-all"
-              >
-                <UtensilsCrossed className="w-5 h-5 text-gold" />
-                <span>{t.hero.ctaMenu}</span>
-              </a>
+            <div className="space-y-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <a
+                  href="#menu"
+                  id="hero-order-menu-btn"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-olive hover:bg-olive-deep text-cream font-extrabold text-base shadow-md hover:shadow-lg transition-all"
+                >
+                  <UtensilsCrossed className="w-5 h-5 text-gold" />
+                  <span>{t.hero.ctaMenu}</span>
+                </a>
 
-              <a
-                href="#catering"
-                id="hero-catering-btn"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-surface hover:bg-parchment text-olive border-2 border-gold/60 font-extrabold text-base shadow-xs transition-all"
-              >
-                <ChefHat className="w-5 h-5 text-terracotta" />
-                <span>{t.hero.ctaCatering}</span>
-              </a>
+                <a
+                  href="#catering"
+                  id="hero-catering-btn"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-surface hover:bg-parchment text-olive border-2 border-gold/60 font-extrabold text-base shadow-xs transition-all"
+                >
+                  <ChefHat className="w-5 h-5 text-terracotta" />
+                  <span>{t.hero.ctaCatering}</span>
+                </a>
+              </div>
+
+              <div>
+                <a
+                  href={KITCHEN_WHATSAPP_GROUP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="hero-whatsapp-group-btn"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E8E45]/10 hover:bg-[#1E8E45] text-[#177337] hover:text-white border border-[#1E8E45]/30 font-extrabold text-xs sm:text-sm transition-all"
+                >
+                  <Users className="w-4 h-4 shrink-0" />
+                  <span>{t.hero.ctaWhatsappGroup}</span>
+                </a>
+              </div>
             </div>
 
             {/* Trust & Rule Highlights */}

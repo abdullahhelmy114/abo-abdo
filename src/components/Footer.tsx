@@ -2,10 +2,11 @@
 
 import React from "react";
 import Image from "next/image";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Users } from "lucide-react";
 import {
   KITCHEN_TEL_LINK,
   KITCHEN_WHATSAPP_DISPLAY,
+  KITCHEN_WHATSAPP_GROUP_LINK,
   KITCHEN_WHATSAPP_LINK,
 } from "@/data/menu";
 import { useKitchen } from "@/context/KitchenContext";
@@ -112,6 +113,16 @@ export function Footer() {
                 >
                   <Phone className="w-4 h-4 text-gold" />
                   <span dir="ltr">{KITCHEN_WHATSAPP_DISPLAY}</span>
+                </a>
+                <a
+                  href={KITCHEN_WHATSAPP_GROUP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="footer-whatsapp-group-link"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold/40 text-gold text-xs font-extrabold transition-colors"
+                >
+                  <Users className="w-4 h-4" />
+                  <span>{t.footer.whatsappGroupBtn}</span>
                 </a>
               </div>
             </div>

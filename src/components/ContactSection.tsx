@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
-import { Clock, MapPin, MessageCircle, PhoneCall } from "lucide-react";
+import { Clock, MapPin, MessageCircle, PhoneCall, Users } from "lucide-react";
 import {
   DELIVERY_ZONES,
   KITCHEN_TEL_LINK,
   KITCHEN_WHATSAPP_DISPLAY,
+  KITCHEN_WHATSAPP_GROUP_LINK,
   KITCHEN_WHATSAPP_LINK,
 } from "@/data/menu";
 import { useKitchen } from "@/context/KitchenContext";
@@ -32,7 +33,7 @@ export function ContactSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Direct WhatsApp & Phone Card */}
+          {/* Direct WhatsApp, Group & Phone Card */}
           <div className="p-6 rounded-3xl bg-surface border border-border-warm shadow-xs flex flex-col justify-between space-y-5">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-olive-soft text-olive flex items-center justify-center mb-4">
@@ -47,6 +48,9 @@ export function ContactSection() {
               >
                 {KITCHEN_WHATSAPP_DISPLAY}
               </p>
+              <p className="mt-2.5 text-xs text-ink-muted leading-relaxed">
+                {t.contact.whatsappGroupDesc}
+              </p>
             </div>
 
             <div className="space-y-2.5">
@@ -59,6 +63,16 @@ export function ContactSection() {
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{t.contact.whatsappBtn}</span>
+              </a>
+              <a
+                href={KITCHEN_WHATSAPP_GROUP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                id="contact-whatsapp-group-btn"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-olive hover:bg-olive-deep text-cream font-extrabold text-sm transition-colors shadow-xs"
+              >
+                <Users className="w-4 h-4 text-gold" />
+                <span>{t.contact.whatsappGroupBtn}</span>
               </a>
               <a
                 href={KITCHEN_TEL_LINK}

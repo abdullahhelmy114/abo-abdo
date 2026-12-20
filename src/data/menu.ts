@@ -3,6 +3,8 @@ import { DeliveryZone, LocalizedText, MenuItem } from "@/types/kitchen";
 export const KITCHEN_WHATSAPP_RAW = "905515137827";
 export const KITCHEN_WHATSAPP_DISPLAY = "+90 551 513 78 27";
 export const KITCHEN_WHATSAPP_LINK = `https://wa.me/${KITCHEN_WHATSAPP_RAW}`;
+export const KITCHEN_WHATSAPP_GROUP_LINK =
+  "https://chat.whatsapp.com/H43N40K3YgZK9PUlew5tmQ";
 export const KITCHEN_TEL_LINK = `tel:+${KITCHEN_WHATSAPP_RAW}`;
 
 const EGGPLANT_PEPPER_VARIANTS = [
@@ -331,7 +333,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
       ar: "توصيل لباب السكن أو الجامعة في سرديفان",
       tr: "Serdivan ve üniversite çevresine adrese teslimat",
     },
-    fee: 60,
+    fee: 80,
   },
   {
     id: "carsi",
@@ -343,7 +345,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
       ar: "توصيل لوسط مدينة أدابازاري والشارشي",
       tr: "Adapazarı Merkez ve Çarşı bölgesine adrese teslimat",
     },
-    fee: 60,
+    fee: 80,
   },
 ];
 

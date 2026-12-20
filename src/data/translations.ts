@@ -47,6 +47,7 @@ export const TRANSLATIONS = {
         "من صواني المكرونة البشاميل الذهبية إلى المحشي المصري الملفوف بحب والبسبوسة البيتية المرملة — نطبخ كل طلب طازجاً خصيصاً لك بمكونات بيتية نظيفة ونكهة مصرية لا تُنسى.",
       ctaMenu: "تصفح المنيو واطلب الآن",
       ctaCatering: "حجز عزومة أو وليمة",
+      ctaWhatsappGroup: "انضم لجروب واتساب العروض اليومية",
       rule24Badge: "حجز مسبق قبل 24 ساعة لضمان الطزاجة",
       deliveryBadge: "استلام مجاني Orman Park أو توصيل للكامبوس والشارشي",
       cateringBadge: "تجهيز عزومات الطلاب والعائلات في سكاريا",
@@ -207,6 +208,9 @@ export const TRANSLATIONS = {
         "تواصل مع إدارة مطبخ أبو عبدو في سكاريا مباشرة عبر واتساب أو الاتصال الهاتفي في أي وقت.",
       phoneCardTitle: "رقم واتساب والاتصال الرسمي",
       whatsappBtn: "مراسلة فورية عبر واتساب",
+      whatsappGroupBtn: "انضم لجروب عروض واتساب",
+      whatsappGroupDesc:
+        "انضم إلى جروب مطبخ أبو عبدو على واتساب لمتابعة الأكلات اليومية الطازجة والعروض الحصرية في سكاريا.",
       callBtn: "اتصال هاتفي مباشر",
       zonesCardTitle: "مناطق الاستلام والتوصيل في سكاريا",
       rulesCardTitle: "مواعيد وشروط الحجز",
@@ -222,6 +226,7 @@ export const TRANSLATIONS = {
       quickLinks: "روابط سريعة",
       contactTitle: "بيانات التواصل",
       sakaryaLocation: "سكاريا، تركيا (Orman Park • Serdivan Kampüs • Adapazarı Çarşı)",
+      whatsappGroupBtn: "انضم لجروب الواتساب",
       rights: "جميع الحقوق محفوظة © مطبخ أبو عبدو — سكاريا.",
     },
     floating: {
@@ -283,6 +288,7 @@ export const TRANSLATIONS = {
         "Altın renginde kızarmış beşamel soslu tavuklu fırın makarnadan özenle sarılmış Mısır usulü sarmalara ve şerbetli ev yapımı Basbusa tatlısına kadar her siparişi size özel taze hazırlıyoruz.",
       ctaMenu: "Menüyü İncele & Sipariş Ver",
       ctaCatering: "Davet & Toplu Sipariş",
+      ctaWhatsappGroup: "Günlük Kampanyalar İçin WhatsApp Grubuna Katıl",
       rule24Badge: "Taze hazırlık için en az 24 saat önceden rezervasyon",
       deliveryBadge: "Orman Park ücretsiz teslim veya Kampüs & Çarşı'ya servis",
       cateringBadge: "Sakarya'da aile ve öğrenci davetlerine özel ikramlar",
@@ -443,6 +449,9 @@ export const TRANSLATIONS = {
         "Sakarya Ebu Abdo Mutfağı yönetimiyle WhatsApp üzerinden veya doğrudan telefonla tek tıkla iletişime geçebilirsiniz.",
       phoneCardTitle: "Resmi WhatsApp & İletişim Hattı",
       whatsappBtn: "WhatsApp'tan Hemen Yazın",
+      whatsappGroupBtn: "WhatsApp Kampanya Grubuna Katıl",
+      whatsappGroupDesc:
+        "Günlük taze yemekleri ve Sakarya'ya özel kampanya duyurularını kaçırmamak için resmi WhatsApp grubumuza katılın.",
       callBtn: "Doğrudan Telefonla Ara",
       zonesCardTitle: "Sakarya Teslim Alma & Teslimat Bölgeleri",
       rulesCardTitle: "Rezervasyon Kuralları & Çalışma Düzeni",
@@ -458,6 +467,7 @@ export const TRANSLATIONS = {
       quickLinks: "Hızlı Bağlantılar",
       contactTitle: "İletişim Bilgileri",
       sakaryaLocation: "Sakarya, Türkiye (Orman Park • Serdivan Kampüs • Adapazarı Çarşı)",
+      whatsappGroupBtn: "WhatsApp Grubuna Katıl",
       rights: "Tüm Hakları Saklıdır © Ebu Abdo Mutfağı — Sakarya.",
     },
     floating: {
