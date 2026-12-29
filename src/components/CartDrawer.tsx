@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Image from "next/image";
+import { DishImage } from "@/components/DishImage";
 import {
   AlertTriangle,
   CalendarCheck,
@@ -274,12 +274,12 @@ export function CartDrawer() {
                     >
                       <div className="flex items-start gap-3">
                         <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-parchment border border-border-warm">
-                          <Image
+                          <DishImage
                             src={mi.image}
                             alt={mi.name[lang]}
-                            fill
                             sizes="64px"
                             className="object-cover"
+                            eager
                           />
                         </div>
                         <div className="flex-1 min-w-0">

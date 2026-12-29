@@ -1,6 +1,11 @@
 export type Language = "ar" | "tr";
 
-export type CategoryId = "bechamel" | "mahshi" | "desserts";
+export type CategoryId =
+  | "breakfast"
+  | "bechamel"
+  | "mahshi"
+  | "koshari"
+  | "desserts";
 
 export type DeliveryZoneId = "orman_park" | "kampus" | "carsi";
 

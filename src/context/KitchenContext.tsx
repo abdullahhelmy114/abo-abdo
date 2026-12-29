@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { MENU_ITEMS } from "@/data/menu";
 import { TRANSLATIONS } from "@/data/translations";
 import { calculateCartSubtotal } from "@/lib/booking";
 import { CartItem, CategoryId, Language } from "@/types/kitchen";
@@ -41,7 +42,7 @@ interface KitchenContextValue {
 const KitchenContext = createContext<KitchenContextValue | null>(null);
 
 const LANG_STORAGE_KEY = "abo_abdo_lang";
-const CART_STORAGE_KEY = "abo_abdo_cart_v1";
+const CART_STORAGE_KEY = "abo_abdo_cart_v2";
 
 export function KitchenProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("ar");
@@ -65,7 +66,10 @@ export function KitchenProvider({ children }: { children: React.ReactNode }) {
         if (savedCart) {
           const parsed = JSON.parse(savedCart);
           if (Array.isArray(parsed)) {
-            setCart(parsed);
+            const validItems = parsed.filter((item: CartItem) =>
+              MENU_ITEMS.some((m) => m.id === item?.menuItemId)
+            );
+            setCart(validItems);
           }
         }
       } catch {

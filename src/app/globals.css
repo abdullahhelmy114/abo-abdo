@@ -1,6 +1,9 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 :root {
+  --font-cairo: "Cairo";
+  --font-jakarta: "Plus Jakarta Sans";
   --color-cream: #FDFBF7;
   --color-parchment: #F5EFE3;
   --color-surface: #FFFDF9;

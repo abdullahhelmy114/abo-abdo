@@ -1,7 +1,14 @@
 "use client";
 
 import React from "react";
-import { CalendarDays, CakeSlice, Flame, PartyPopper } from "lucide-react";
+import {
+  CakeSlice,
+  CalendarDays,
+  Coffee,
+  Flame,
+  PartyPopper,
+  Soup,
+} from "lucide-react";
 import { useKitchen } from "@/context/KitchenContext";
 import { CategoryId } from "@/types/kitchen";
 
@@ -34,8 +41,31 @@ export function WeeklyScheduleStrip() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {/* Sat & Sun */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {/* All Week Sandwiches & Breakfast */}
+          <button
+            type="button"
+            id="schedule-card-breakfast"
+            onClick={() => handleSelectCategory("breakfast")}
+            className="text-start group p-5 rounded-2xl bg-surface border border-border-warm hover:border-gold/70 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-gold-soft text-gold-deep flex items-center justify-center mb-4 group-hover:bg-gold group-hover:text-ink transition-colors">
+                <Coffee className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-extrabold text-olive">
+                {t.schedule.breakfastTitle}
+              </h3>
+              <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
+                {t.schedule.breakfastDesc}
+              </p>
+            </div>
+            <span className="mt-4 inline-block text-xs font-extrabold text-terracotta group-hover:underline">
+              {t.schedule.browseOffer} →
+            </span>
+          </button>
+
+          {/* Sat & Sun: Bechamel & Hawawshi */}
           <button
             type="button"
             id="schedule-card-bechamel"
@@ -58,7 +88,7 @@ export function WeeklyScheduleStrip() {
             </span>
           </button>
 
-          {/* Tue & Wed */}
+          {/* Tue & Wed: Mahshi */}
           <button
             type="button"
             id="schedule-card-mahshi"
@@ -81,7 +111,30 @@ export function WeeklyScheduleStrip() {
             </span>
           </button>
 
-          {/* All Week Desserts */}
+          {/* Thu & Fri: Koshari */}
+          <button
+            type="button"
+            id="schedule-card-koshari"
+            onClick={() => handleSelectCategory("koshari")}
+            className="text-start group p-5 rounded-2xl bg-surface border border-border-warm hover:border-terracotta/50 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-4 group-hover:bg-terracotta group-hover:text-cream transition-colors">
+                <Soup className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-extrabold text-terracotta">
+                {t.schedule.thuFriTitle}
+              </h3>
+              <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">
+                {t.schedule.thuFriDesc}
+              </p>
+            </div>
+            <span className="mt-4 inline-block text-xs font-extrabold text-olive group-hover:underline">
+              {t.schedule.browseOffer} →
+            </span>
+          </button>
+
+          {/* All Week Desserts & Bakery */}
           <button
             type="button"
             id="schedule-card-desserts"

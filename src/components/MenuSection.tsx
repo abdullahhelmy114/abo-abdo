@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { Calendar, Check, Minus, Plus, ShoppingBag, Sparkles } from "lucide-react";
+import { DishImage } from "@/components/DishImage";
 import { MENU_ITEMS } from "@/data/menu";
 import { useKitchen } from "@/context/KitchenContext";
 import { CategoryId, MenuItem } from "@/types/kitchen";
@@ -47,10 +47,9 @@ function DishCard({ item }: { item: MenuItem }) {
       <div>
         {/* Dish Image + Badges */}
         <div className="relative aspect-4/3 overflow-hidden bg-parchment">
-          <Image
+          <DishImage
             src={item.image}
             alt={item.name[lang]}
-            fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -232,14 +231,22 @@ function DishCard({ item }: { item: MenuItem }) {
 export function MenuSection() {
   const { t, activeMenuFilter, setActiveMenuFilter } = useKitchen();
 
-  const categoriesOrder: CategoryId[] = ["bechamel", "mahshi", "desserts"];
+  const categoriesOrder: CategoryId[] = [
+    "breakfast",
+    "bechamel",
+    "mahshi",
+    "koshari",
+    "desserts",
+  ];
   const visibleCategories =
     activeMenuFilter === "all" ? categoriesOrder : [activeMenuFilter];
 
   const filterTabs: { id: "all" | CategoryId; label: string }[] = [
     { id: "all", label: t.menu.tabs.all },
+    { id: "breakfast", label: t.menu.tabs.breakfast },
     { id: "bechamel", label: t.menu.tabs.bechamel },
     { id: "mahshi", label: t.menu.tabs.mahshi },
+    { id: "koshari", label: t.menu.tabs.koshari },
     { id: "desserts", label: t.menu.tabs.desserts },
   ];
 
@@ -263,7 +270,7 @@ export function MenuSection() {
         <div
           role="tablist"
           aria-label={t.menu.title}
-          className="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto pb-3 mb-10 no-scrollbar"
+          className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10"
         >
           {filterTabs.map((tab) => {
             const active = activeMenuFilter === tab.id;

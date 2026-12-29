@@ -38,7 +38,7 @@ export function Header() {
               />
             </div>
             <div className="min-w-0">
-              <span className="block text-sm sm:text-xl font-extrabold text-olive tracking-tight whitespace-nowrap">
+              <span className="block text-[13px] sm:text-xl font-extrabold text-olive tracking-tight leading-tight truncate">
                 {t.brandName}
               </span>
               <span className="hidden sm:block text-xs font-medium text-terracotta truncate">
