@@ -17,6 +17,7 @@ export interface LocalizedText {
 export interface DishVariantOption {
   id: string;
   label: LocalizedText;
+  price?: number;
 }
 
 export interface MenuItem {

@@ -15,9 +15,18 @@ function DishCard({ item }: { item: MenuItem }) {
   const [extraPiecesToAdd, setExtraPiecesToAdd] = useState<number>(0);
   const [justAdded, setJustAdded] = useState(false);
 
+  const selectedVariant = item.variants?.find((v) => v.id === selectedVariantId);
+  const activeUnitPrice =
+    typeof selectedVariant?.price === "number"
+      ? selectedVariant.price
+      : item.price;
+  const hasPricedVariants = Boolean(
+    item.variants?.some((v) => typeof v.price === "number")
+  );
+
   const savings =
-    item.originalPrice && item.originalPrice > item.price
-      ? item.originalPrice - item.price
+    item.originalPrice && item.originalPrice > activeUnitPrice
+      ? item.originalPrice - activeUnitPrice
       : 0;
 
   const existingCountInCart = cart
@@ -37,7 +46,7 @@ function DishCard({ item }: { item: MenuItem }) {
   };
 
   const previewLinePrice =
-    item.price + (item.extraPiecePrice ?? 0) * extraPiecesToAdd;
+    activeUnitPrice + (item.extraPiecePrice ?? 0) * extraPiecesToAdd;
 
   return (
     <article
@@ -96,31 +105,76 @@ function DishCard({ item }: { item: MenuItem }) {
             {item.description[lang]}
           </p>
 
-          {/* Optional Variant Selector (Eggplant / Bell Pepper / Mixed) */}
+          {/* Variant Selector — Dual-Price Rows (e.g. Mahshi Veg vs Minced Meat) or Pill Selector */}
           {item.variants && item.variants.length > 0 && (
             <div className="mt-3.5 pt-3 border-t border-border-warm/70">
               <span className="block text-xs font-bold text-ink mb-2">
                 {t.menu.chooseType}
               </span>
-              <div className="flex flex-wrap gap-1.5">
-                {item.variants.map((v) => {
-                  const active = selectedVariantId === v.id;
-                  return (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => setSelectedVariantId(v.id)}
-                      className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
-                        active
-                          ? "bg-olive text-cream border-olive"
-                          : "bg-parchment/70 text-ink hover:bg-parchment border-border-warm"
-                      }`}
-                    >
-                      {v.label[lang]}
-                    </button>
-                  );
-                })}
-              </div>
+              {hasPricedVariants ? (
+                <div className="grid grid-cols-1 gap-2">
+                  {item.variants.map((v) => {
+                    const active = selectedVariantId === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        id={`variant-${item.id}-${v.id}`}
+                        onClick={() => setSelectedVariantId(v.id)}
+                        className={`w-full px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer border flex items-center justify-between gap-2 ${
+                          active
+                            ? "bg-olive text-cream border-olive shadow-xs"
+                            : "bg-parchment/65 text-ink hover:bg-parchment border-border-warm"
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <span
+                            className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                              active
+                                ? "border-gold bg-gold text-ink"
+                                : "border-olive/40 bg-surface"
+                            }`}
+                          >
+                            {active && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                          </span>
+                          <span>{v.label[lang]}</span>
+                        </span>
+                        {typeof v.price === "number" && (
+                          <span
+                            className={`px-2.5 py-0.5 rounded-lg text-xs sm:text-sm font-extrabold shrink-0 ${
+                              active
+                                ? "bg-cream/15 text-gold"
+                                : "bg-surface text-olive border border-border-warm"
+                            }`}
+                          >
+                            {v.price} {t.menu.currency}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {item.variants.map((v) => {
+                    const active = selectedVariantId === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => setSelectedVariantId(v.id)}
+                        className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
+                          active
+                            ? "bg-olive text-cream border-olive"
+                            : "bg-parchment/70 text-ink hover:bg-parchment border-border-warm"
+                        }`}
+                      >
+                        {v.label[lang]}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 

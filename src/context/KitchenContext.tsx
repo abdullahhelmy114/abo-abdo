@@ -42,7 +42,7 @@ interface KitchenContextValue {
 const KitchenContext = createContext<KitchenContextValue | null>(null);
 
 const LANG_STORAGE_KEY = "abo_abdo_lang";
-const CART_STORAGE_KEY = "abo_abdo_cart_v2";
+const CART_STORAGE_KEY = "abo_abdo_cart_v3";
 
 export function KitchenProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("ar");

@@ -127,7 +127,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: EMBEDDED_IMAGES.egyptian_breakfast,
+    image: EMBEDDED_IMAGES.foul_tamis,
   },
   {
     id: "foul-tahwiga-box",
@@ -350,21 +350,39 @@ export const MENU_ITEMS: MenuItem[] = [
   // 3. Homemade Mahshi — Tuesday & Wednesday (الثلاثاء والأربعاء) -> [2, 3]
   // =========================================================================
   {
-    id: "mahshi-cabbage-veg",
+    id: "mahshi-cabbage",
     category: "mahshi",
     name: {
       ar: "محشي ملفوف (15 حبة)",
-      tr: "Ev Yapımı Lahana Sarması (15 Adet - Etsiz)",
+      tr: "Ev Yapımı Lahana Sarması (15 Adet)",
     },
     description: {
-      ar: "وجبة محشي ملفوف بيتي ملفوف بعناية بخلطة الأرز المصري مع الطماطم المسبكة والشبت والبقدونس والكزبرة الطازجة.",
-      tr: "Taze dereotu, maydanoz, kişniş ve özel domates soslu Mısır pirinci harcıyla özenle sarılmış 15 adet ev yapımı lahana sarması.",
+      ar: "وجبة محشي ملفوف بيتي ملفوف بعناية بخلطة الأرز المصري والخضرة الطازجة والتسبيكة المصرية الأصيلة — متاح بدون لحمة مفرومة أو باللحمة المفرومة.",
+      tr: "Taze yeşillikler ve özel domates soslu Mısır pirinci harcıyla özenle sarılmış 15 adet ev yapımı lahana sarması — etsiz veya kıymalı seçeneğiyle.",
     },
     portionLabel: {
-      ar: "الوجبة 15 حبة — بدون لحمة",
-      tr: "15 Adet — Etsiz",
+      ar: "الوجبة 15 حبة — اختر بدون لحمة أو باللحمة المفرومة",
+      tr: "15 Adet — Etsiz veya Kıymalı Seçenekli",
     },
     price: 150,
+    variants: [
+      {
+        id: "veg",
+        label: {
+          ar: "بدون لحمة مفرومة",
+          tr: "Etsiz (Sade)",
+        },
+        price: 150,
+      },
+      {
+        id: "meat",
+        label: {
+          ar: "باللحمة المفرومة",
+          tr: "Kıymalı (Dana Kıyma)",
+        },
+        price: 225,
+      },
+    ],
     availableDays: [2, 3],
     availabilityBadge: {
       ar: "الثلاثاء والأربعاء",
@@ -374,44 +392,39 @@ export const MENU_ITEMS: MenuItem[] = [
     popular: true,
   },
   {
-    id: "mahshi-cabbage-meat",
+    id: "mahshi-grape",
     category: "mahshi",
     name: {
-      ar: "محشي ملفوف باللحمة المفرومة (15 حبة)",
-      tr: "Kıymalı Ev Yapımı Lahana Sarması (15 Adet)",
+      ar: "محشي ورق عنب (12 حبة)",
+      tr: "Mısır Usulü Yaprak Sarması (12 Adet)",
     },
     description: {
-      ar: "محشي ملفوف بيتي غني باللحمة المفرومة المتبلة والأرز المصري بالخضرة الطازجة والتسبيكة المصرية الأصيلة.",
-      tr: "Özel baharatlı dana kıyma, taze yeşillikler ve Mısır pirinci ile hazırlanıp kısık ateşte pişirilen 15 adet kıymalı lahana sarması.",
+      ar: "أصابع محشي ورق عنب طرية بخلطة المحشي المصرية الأصيلة وعصير الليمون وزيت الزيتون — متاح يبرق بدون لحمة مفرومة أو باللحمة المفرومة.",
+      tr: "Taze limon suyu, zeytinyağı ve aromatik Mısır baharatlı pirinç harcıyla sarılmış 12 adet yaprak sarması — etsiz yabrak veya kıymalı seçeneğiyle.",
     },
     portionLabel: {
-      ar: "الوجبة 15 حبة — باللحمة المفرومة",
-      tr: "15 Adet — Kıymalı",
-    },
-    price: 225,
-    availableDays: [2, 3],
-    availabilityBadge: {
-      ar: "الثلاثاء والأربعاء",
-      tr: "Salı & Çarşamba",
-    },
-    image: EMBEDDED_IMAGES.mahshi_cabbage_meal,
-  },
-  {
-    id: "mahshi-grape-veg",
-    category: "mahshi",
-    name: {
-      ar: "محشي ورق عنب يبرق (12 حبة)",
-      tr: "Zeytinyağlı Yaprak Sarması / Yabrak (12 Adet - Etsiz)",
-    },
-    description: {
-      ar: "أصابع محشي ورق عنب يبرق طرية بخلطة المحشي المصرية الأصيلة وعصير الليمون وزيت الزيتون.",
-      tr: "Taze limon suyu, zeytinyağı ve aromatik Mısır baharatlı pirinç harcıyla sarılmış 12 adet yumuşacık ev yapımı yaprak sarması.",
-    },
-    portionLabel: {
-      ar: "يبرق: الوجبة 12 حبة — بدون لحمة",
-      tr: "12 Adet — Etsiz Yabrak",
+      ar: "الوجبة 12 حبة — اختر بدون لحمة أو باللحمة المفرومة",
+      tr: "12 Adet — Etsiz veya Kıymalı Seçenekli",
     },
     price: 180,
+    variants: [
+      {
+        id: "veg",
+        label: {
+          ar: "بدون لحمة مفرومة (يبرق)",
+          tr: "Etsiz (Zeytinyağlı Yabrak)",
+        },
+        price: 180,
+      },
+      {
+        id: "meat",
+        label: {
+          ar: "باللحمة المفرومة",
+          tr: "Kıymalı (Dana Kıyma)",
+        },
+        price: 240,
+      },
+    ],
     availableDays: [2, 3],
     availabilityBadge: {
       ar: "الثلاثاء والأربعاء",
@@ -421,67 +434,39 @@ export const MENU_ITEMS: MenuItem[] = [
     popular: true,
   },
   {
-    id: "mahshi-grape-meat",
-    category: "mahshi",
-    name: {
-      ar: "محشي ورق عنب باللحمة المفرومة (12 حبة)",
-      tr: "Kıymalı Yaprak Sarması (12 Adet)",
-    },
-    description: {
-      ar: "محشي ورق عنب محشو باللحمة المفرومة المتبلة والأرز المصري ومطهو على نار هادئة مع الليمون.",
-      tr: "Baharatlı dana kıyma ve pirinç dolgusuyla hazırlanan, limon eşliğinde kısık ateşte pişmiş 12 adet kıymalı yaprak sarması.",
-    },
-    portionLabel: {
-      ar: "الوجبة 12 حبة — باللحمة المفرومة",
-      tr: "12 Adet — Kıymalı",
-    },
-    price: 240,
-    availableDays: [2, 3],
-    availabilityBadge: {
-      ar: "الثلاثاء والأربعاء",
-      tr: "Salı & Çarşamba",
-    },
-    image: EMBEDDED_IMAGES.grape_leaves_real,
-  },
-  {
-    id: "mahshi-pepper-veg",
+    id: "mahshi-pepper",
     category: "mahshi",
     name: {
       ar: "محشي فلفل رومي (5 حبات)",
-      tr: "Ev Yapımı Dolmalık Biber Dolması (5 Adet - Etsiz)",
+      tr: "Ev Yapımı Dolmalık Biber Dolması (5 Adet)",
     },
     description: {
-      ar: "فلفل رومي طازج محشو بخلطة الأرز المصري والخضرة والتسبيكة البيتية الغنية المطهوة على الهادي.",
-      tr: "Zengin domates soslu ve taze yeşillikli Mısır pirinci harcıyla doldurulmuş 5 adet taze dolmalık biber dolması.",
+      ar: "فلفل رومي طازج محشو بخلطة الأرز المصري والخضرة والتسبيكة البيتية الغنية المطهوة على الهادي — متاح بدون لحمة مفرومة أو باللحمة المفرومة.",
+      tr: "Zengin domates soslu ve taze yeşillikli Mısır pirinci harcıyla doldurulmuş 5 adet taze dolmalık biber dolması — etsiz veya kıymalı seçeneğiyle.",
     },
     portionLabel: {
-      ar: "الوجبة 5 حبات — بدون لحمة",
-      tr: "5 Adet — Etsiz",
+      ar: "الوجبة 5 حبات — اختر بدون لحمة أو باللحمة المفرومة",
+      tr: "5 Adet — Etsiz veya Kıymalı Seçenekli",
     },
     price: 125,
-    availableDays: [2, 3],
-    availabilityBadge: {
-      ar: "الثلاثاء والأربعاء",
-      tr: "Salı & Çarşamba",
-    },
-    image: EMBEDDED_IMAGES.stuffed_pepper_real,
-  },
-  {
-    id: "mahshi-pepper-meat",
-    category: "mahshi",
-    name: {
-      ar: "محشي فلفل رومي باللحمة المفرومة (5 حبات)",
-      tr: "Kıymalı Dolmalık Biber Dolması (5 Adet)",
-    },
-    description: {
-      ar: "فلفل رومي طازج محشو باللحمة المفرومة المتبلة والأرز المصري بالخضرة في صوص الطماطم البيتي.",
-      tr: "Özel baharatlı dana kıyma, taze yeşillikler ve pirinç dolgusuyla ev yapımı domates sosunda pişmiş 5 adet biber dolması.",
-    },
-    portionLabel: {
-      ar: "الوجبة 5 حبات — باللحمة المفرومة",
-      tr: "5 Adet — Kıymalı",
-    },
-    price: 200,
+    variants: [
+      {
+        id: "veg",
+        label: {
+          ar: "بدون لحمة مفرومة",
+          tr: "Etsiz (Sade)",
+        },
+        price: 125,
+      },
+      {
+        id: "meat",
+        label: {
+          ar: "باللحمة المفرومة",
+          tr: "Kıymalı (Dana Kıyma)",
+        },
+        price: 200,
+      },
+    ],
     availableDays: [2, 3],
     availabilityBadge: {
       ar: "الثلاثاء والأربعاء",

@@ -175,10 +175,24 @@ export function hasConflictingScheduleGroups(cart: CartItem[]): boolean {
   return true;
 }
 
+export function getMenuItemUnitPrice(
+  menuItem: MenuItem,
+  variantId?: string
+): number {
+  if (variantId && menuItem.variants) {
+    const matched = menuItem.variants.find((v) => v.id === variantId);
+    if (matched && typeof matched.price === "number") {
+      return matched.price;
+    }
+  }
+  return menuItem.price;
+}
+
 export function calculateCartItemLineTotal(cartItem: CartItem): number {
   const menuItem = MENU_ITEMS.find((m) => m.id === cartItem.menuItemId);
   if (!menuItem) return 0;
-  const baseTotal = menuItem.price * cartItem.quantity;
+  const unitPrice = getMenuItemUnitPrice(menuItem, cartItem.variantId);
+  const baseTotal = unitPrice * cartItem.quantity;
   const extraTotal = (menuItem.extraPiecePrice ?? 0) * cartItem.extraPieces;
   return baseTotal + extraTotal;
 }
