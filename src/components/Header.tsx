@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Globe, Menu, ShoppingBag, X } from "lucide-react";
+import { EMBEDDED_IMAGES } from "@/data/embeddedImages";
 import { useKitchen } from "@/context/KitchenContext";
 
 export function Header() {
@@ -29,12 +30,12 @@ export function Header() {
           >
             <div className="relative w-11 h-11 sm:w-15 sm:h-15 rounded-full overflow-hidden shrink-0 shadow-md transition-transform duration-300 group-hover:scale-105">
               <Image
-                src="/images/logo.png"
+                src={EMBEDDED_IMAGES.logo}
                 alt={t.brandName}
                 fill
                 sizes="60px"
+                unoptimized
                 className="object-cover rounded-full"
-                priority
               />
             </div>
             <div className="min-w-0">

@@ -9,6 +9,7 @@ import {
   Users,
   UtensilsCrossed,
 } from "lucide-react";
+import { EMBEDDED_IMAGES } from "@/data/embeddedImages";
 import { KITCHEN_WHATSAPP_GROUP_LINK } from "@/data/menu";
 import { useKitchen } from "@/context/KitchenContext";
 
@@ -114,12 +115,12 @@ export function HeroSection() {
             <div className="relative">
               <div className="relative aspect-16/10 sm:aspect-16/11 rounded-3xl overflow-hidden shadow-xl border-4 border-surface ring-1 ring-border-warm">
                 <Image
-                  src="/images/dishes/egyptian_catering_feast.jpg"
+                  src={EMBEDDED_IMAGES.egyptian_catering_feast}
                   alt={t.brandName}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
+                  unoptimized
                   className="object-cover"
-                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
                 <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3">
@@ -137,10 +138,11 @@ export function HeroSection() {
               {/* Floating Circular Seal Stamp */}
               <div className="hidden sm:block absolute -top-6 -end-4 w-28 h-28 rounded-full overflow-hidden shadow-xl ring-4 ring-cream bg-cream">
                 <Image
-                  src="/images/logo.png"
+                  src={EMBEDDED_IMAGES.logo}
                   alt={t.brandName}
                   fill
                   sizes="112px"
+                  unoptimized
                   className="object-cover rounded-full"
                 />
               </div>

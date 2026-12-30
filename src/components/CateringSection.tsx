@@ -11,6 +11,7 @@ import {
   PartyPopper,
   Users,
 } from "lucide-react";
+import { EMBEDDED_IMAGES } from "@/data/embeddedImages";
 import { CATERING_DISH_SUGGESTIONS, DELIVERY_ZONES } from "@/data/menu";
 import { useKitchen } from "@/context/KitchenContext";
 import {
@@ -171,10 +172,11 @@ export function CateringSection() {
             {/* Feast Image Card */}
             <div className="relative aspect-16/10 rounded-3xl overflow-hidden border-2 border-gold/35 shadow-xl">
               <Image
-                src="/images/dishes/egyptian_catering_feast.jpg"
+                src={EMBEDDED_IMAGES.egyptian_catering_feast}
                 alt={t.catering.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
+                unoptimized
                 className="object-cover"
               />
             </div>

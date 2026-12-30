@@ -1,4 +1,5 @@
 import { DeliveryZone, LocalizedText, MenuItem } from "@/types/kitchen";
+import { EMBEDDED_IMAGES } from "@/data/embeddedImages";
 
 export const KITCHEN_WHATSAPP_RAW = "905515137827";
 export const KITCHEN_WHATSAPP_DISPLAY = "+90 551 513 78 27";
@@ -32,7 +33,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/potato_sandwich.jpg",
+    image: EMBEDDED_IMAGES.potato_sandwich,
     popular: true,
   },
   {
@@ -56,7 +57,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/fried_eggplant.jpg",
+    image: EMBEDDED_IMAGES.fried_eggplant,
   },
   {
     id: "falafel-sandwich",
@@ -79,7 +80,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/falafel_sandwich.jpg",
+    image: EMBEDDED_IMAGES.falafel_sandwich,
     popular: true,
   },
   {
@@ -103,7 +104,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/foul_sandwich.jpg",
+    image: EMBEDDED_IMAGES.foul_sandwich,
   },
   {
     id: "foul-tamis-box",
@@ -126,7 +127,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/egyptian_breakfast.jpg",
+    image: EMBEDDED_IMAGES.egyptian_breakfast,
   },
   {
     id: "foul-tahwiga-box",
@@ -149,7 +150,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/foul_tahwiga.jpg",
+    image: EMBEDDED_IMAGES.foul_tahwiga,
     popular: true,
   },
   {
@@ -173,7 +174,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/msabaha.jpg",
+    image: EMBEDDED_IMAGES.msabaha,
   },
   {
     id: "lentil-soup-box",
@@ -196,7 +197,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/lentil_soup.jpg",
+    image: EMBEDDED_IMAGES.lentil_soup,
   },
   {
     id: "falafel-dough-half-kilo",
@@ -219,7 +220,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/falafel_dough.jpg",
+    image: EMBEDDED_IMAGES.falafel_dough,
   },
   {
     id: "baladi-bread-loaf",
@@ -242,7 +243,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/baladi_bread.jpg",
+    image: EMBEDDED_IMAGES.baladi_bread,
     popular: true,
   },
   {
@@ -266,7 +267,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/brown_toast.jpg",
+    image: EMBEDDED_IMAGES.brown_toast,
   },
 
   // =========================================================================
@@ -293,7 +294,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "السبت والأحد",
       tr: "Cumartesi & Pazar",
     },
-    image: "/images/dishes/bechamel_real.jpg",
+    image: EMBEDDED_IMAGES.bechamel_real,
     popular: true,
   },
   {
@@ -317,7 +318,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "السبت والأحد",
       tr: "Cumartesi & Pazar",
     },
-    image: "/images/dishes/bechamel_double.jpg",
+    image: EMBEDDED_IMAGES.bechamel_double,
     popular: true,
   },
   {
@@ -341,7 +342,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "السبت والأحد",
       tr: "Cumartesi & Pazar",
     },
-    image: "/images/dishes/hawawshi.jpg",
+    image: EMBEDDED_IMAGES.hawawshi,
     popular: true,
   },
 
@@ -369,7 +370,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الثلاثاء والأربعاء",
       tr: "Salı & Çarşamba",
     },
-    image: "/images/dishes/mahshi_cabbage_meal.jpg",
+    image: EMBEDDED_IMAGES.mahshi_cabbage_meal,
     popular: true,
   },
   {
@@ -393,7 +394,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الثلاثاء والأربعاء",
       tr: "Salı & Çarşamba",
     },
-    image: "/images/dishes/mahshi_cabbage_meal.jpg",
+    image: EMBEDDED_IMAGES.mahshi_cabbage_meal,
   },
   {
     id: "mahshi-grape-veg",
@@ -416,7 +417,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الثلاثاء والأربعاء",
       tr: "Salı & Çarşamba",
     },
-    image: "/images/dishes/grape_leaves_real.jpg",
+    image: EMBEDDED_IMAGES.grape_leaves_real,
     popular: true,
   },
   {
@@ -440,7 +441,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الثلاثاء والأربعاء",
       tr: "Salı & Çarşamba",
     },
-    image: "/images/dishes/grape_leaves_real.jpg",
+    image: EMBEDDED_IMAGES.grape_leaves_real,
   },
   {
     id: "mahshi-pepper-veg",
@@ -463,7 +464,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الثلاثاء والأربعاء",
       tr: "Salı & Çarşamba",
     },
-    image: "/images/dishes/stuffed_pepper_real.jpg",
+    image: EMBEDDED_IMAGES.stuffed_pepper_real,
   },
   {
     id: "mahshi-pepper-meat",
@@ -486,7 +487,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الثلاثاء والأربعاء",
       tr: "Salı & Çarşamba",
     },
-    image: "/images/dishes/stuffed_pepper_real.jpg",
+    image: EMBEDDED_IMAGES.stuffed_pepper_real,
   },
 
   // =========================================================================
@@ -513,7 +514,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الخميس والجمعة",
       tr: "Perşembe & Cuma",
     },
-    image: "/images/dishes/koshari_normal.jpg",
+    image: EMBEDDED_IMAGES.koshari_normal,
     popular: true,
   },
   {
@@ -537,7 +538,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "الخميس والجمعة",
       tr: "Perşembe & Cuma",
     },
-    image: "/images/dishes/koshari_double.jpg",
+    image: EMBEDDED_IMAGES.koshari_double,
   },
 
   // =========================================================================
@@ -564,7 +565,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/basbousa_piece.jpg",
+    image: EMBEDDED_IMAGES.basbousa_piece,
   },
   {
     id: "basbousa-peanut-kilo",
@@ -587,7 +588,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/basbousa_kilo.jpg",
+    image: EMBEDDED_IMAGES.basbousa_kilo,
     popular: true,
   },
   {
@@ -611,7 +612,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/basbousa_cream.jpg",
+    image: EMBEDDED_IMAGES.basbousa_cream,
   },
   {
     id: "basbousa-cream-kilo",
@@ -634,7 +635,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/basbousa_cream.jpg",
+    image: EMBEDDED_IMAGES.basbousa_cream,
   },
   {
     id: "rice-pudding-tagine",
@@ -657,7 +658,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/rice_pudding.jpg",
+    image: EMBEDDED_IMAGES.rice_pudding,
     popular: true,
   },
   {
@@ -681,7 +682,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/maamoul_real.jpg",
+    image: EMBEDDED_IMAGES.maamoul_real,
     popular: true,
   },
   {
@@ -705,7 +706,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/fayesh_real.jpg",
+    image: EMBEDDED_IMAGES.fayesh_real,
   },
   {
     id: "fayesh-baladi-ghee",
@@ -728,7 +729,7 @@ export const MENU_ITEMS: MenuItem[] = [
       ar: "متاح طوال الأسبوع",
       tr: "Tüm Hafta Mevcut",
     },
-    image: "/images/dishes/fayesh_real.jpg",
+    image: EMBEDDED_IMAGES.fayesh_real,
   },
 ];
 

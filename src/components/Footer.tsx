@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { MapPin, MessageCircle, Phone, Users } from "lucide-react";
+import { EMBEDDED_IMAGES } from "@/data/embeddedImages";
 import {
   KITCHEN_TEL_LINK,
   KITCHEN_WHATSAPP_DISPLAY,
@@ -27,7 +28,7 @@ export function Footer() {
             <div className="flex items-center gap-3.5">
               <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0 shadow-lg ring-2 ring-gold/50">
                 <Image
-                  src="/images/logo.png"
+                  src={EMBEDDED_IMAGES.logo}
                   alt={t.brandName}
                   fill
                   sizes="64px"
