@@ -30,9 +30,11 @@ import {
   getWeekdayIndex,
   hasConflictingScheduleGroups,
   isDateOnOrAfter,
+  isTimePreferenceValid,
 } from "@/lib/booking";
 import { useIsClient } from "@/lib/useIsClient";
-import { DeliveryZoneId } from "@/types/kitchen";
+import { DeliveryZoneId, PickupTimePreference } from "@/types/kitchen";
+import { TimePreferenceSelector } from "./TimePreferenceSelector";
 import { WhatsAppConfirmModal } from "./WhatsAppConfirmModal";
 
 export function CartDrawer() {
@@ -64,6 +66,13 @@ export function CartDrawer() {
     selectedPickupDate && (!minDate || isDateOnOrAfter(selectedPickupDate, minDate))
       ? selectedPickupDate
       : minDate;
+
+  const [timePreference, setTimePreference] = useState<PickupTimePreference>({
+    mode: "exact",
+    exactTime: "15:00",
+    fromTime: "14:00",
+    toTime: "16:00",
+  });
 
   const [deliveryZoneId, setDeliveryZoneId] =
     useState<DeliveryZoneId>("orman_park");
@@ -133,6 +142,10 @@ export function CartDrawer() {
       setFormError(t.cart.validation.dateMin24h);
       return;
     }
+    if (!isTimePreferenceValid(timePreference)) {
+      setFormError(t.cart.validation.timeRangeInvalid);
+      return;
+    }
     if (mismatchedEntries.length > 0 && !ackMismatch) {
       setFormError(t.cart.validation.mismatchAckRequired);
       return;
@@ -153,6 +166,7 @@ export function CartDrawer() {
         customerName,
         customerWhatsapp,
         pickupDate,
+        timePreference,
         deliveryZoneId,
         notes,
       },
@@ -411,7 +425,7 @@ export function CartDrawer() {
                     value={pickupDate}
                     onChange={(e) => handlePickupDateChange(e.target.value)}
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-cream border border-border-warm text-sm font-bold text-ink focus:outline-none focus:border-olive"
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm font-bold text-ink focus:outline-none focus:border-olive"
                   />
                 </div>
 
@@ -543,6 +557,13 @@ export function CartDrawer() {
                     </label>
                   </div>
                 )}
+
+                {/* Exact Hour or From-To Time Range Selector */}
+                <TimePreferenceSelector
+                  value={timePreference}
+                  onChange={setTimePreference}
+                  idPrefix="cart-time"
+                />
               </div>
 
               {/* Delivery Zone Selection */}
@@ -626,7 +647,7 @@ export function CartDrawer() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder={t.cart.namePlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-border-warm text-sm text-ink focus:outline-none focus:border-olive"
+                    className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm text-ink focus:outline-none focus:border-olive"
                   />
                 </div>
 
@@ -645,7 +666,7 @@ export function CartDrawer() {
                     value={customerWhatsapp}
                     onChange={(e) => setCustomerWhatsapp(e.target.value)}
                     placeholder={t.cart.whatsappPlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-border-warm text-sm text-ink text-start focus:outline-none focus:border-olive"
+                    className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm text-ink text-start focus:outline-none focus:border-olive"
                   />
                 </div>
 
@@ -662,7 +683,7 @@ export function CartDrawer() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={t.cart.notesPlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-border-warm text-sm text-ink focus:outline-none focus:border-olive resize-none"
+                    className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm text-ink focus:outline-none focus:border-olive resize-none"
                   />
                 </div>
               </div>

@@ -10,8 +10,81 @@ import {
   CateringOrderDetails,
   Language,
   MenuItem,
+  PickupTimePreference,
   RegularOrderDetails,
 } from "@/types/kitchen";
+
+export const TIME_SLOT_OPTIONS: string[] = [
+  "09:00",
+  "09:30",
+  "10:00",
+  "10:30",
+  "11:00",
+  "11:30",
+  "12:00",
+  "12:30",
+  "13:00",
+  "13:30",
+  "14:00",
+  "14:30",
+  "15:00",
+  "15:30",
+  "16:00",
+  "16:30",
+  "17:00",
+  "17:30",
+  "18:00",
+  "18:30",
+  "19:00",
+  "19:30",
+  "20:00",
+  "20:30",
+  "21:00",
+  "21:30",
+  "22:00",
+  "22:30",
+];
+
+export function formatTimeSlot(hhmm: string, lang: Language): string {
+  const [hStr, mStr] = hhmm.split(":");
+  const h = Number(hStr);
+  if (Number.isNaN(h) || !mStr) return hhmm;
+  if (lang === "tr") {
+    return hhmm;
+  }
+  const period = h < 12 ? "صباحاً" : h === 12 ? "ظهراً" : "مساءً";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${mStr} ${period}`;
+}
+
+export function getNextValidEndTime(fromTime: string): string {
+  const idx = TIME_SLOT_OPTIONS.indexOf(fromTime);
+  if (idx === -1) return "16:00";
+  // Default +2 hours (4 half-hour steps) or last slot
+  const targetIdx = Math.min(idx + 4, TIME_SLOT_OPTIONS.length - 1);
+  return TIME_SLOT_OPTIONS[Math.max(idx + 1, targetIdx)] ?? "22:30";
+}
+
+export function isTimePreferenceValid(pref: PickupTimePreference): boolean {
+  if (pref.mode === "exact") {
+    return Boolean(pref.exactTime);
+  }
+  return Boolean(pref.fromTime && pref.toTime && pref.toTime > pref.fromTime);
+}
+
+export function formatTimePreference(
+  pref: PickupTimePreference,
+  lang: Language
+): string {
+  const t = TRANSLATIONS[lang].timePicker;
+  if (pref.mode === "exact") {
+    return `${t.atHourPrefix} ${formatTimeSlot(pref.exactTime, lang)}`;
+  }
+  if (lang === "tr") {
+    return `${formatTimeSlot(pref.fromTime, "tr")} – ${formatTimeSlot(pref.toTime, "tr")} ${t.rangeSuffixTr}`;
+  }
+  return `${t.fromHourLabel} ${formatTimeSlot(pref.fromTime, "ar")} ${t.toHourLabel} ${formatTimeSlot(pref.toTime, "ar")}`;
+}
 
 /** Formats a Date object as local YYYY-MM-DD */
 export function toLocalIsoDate(date: Date): string {
@@ -241,6 +314,7 @@ export function buildRegularOrderWhatsAppMessage(
     itemLines,
     "━━━━━━━━━━━━━━━━━━━━",
     `📅 *${t.pickupDate}:* ${formatReadableDate(details.pickupDate, lang)}`,
+    `⏰ *${t.pickupTime}:* ${formatTimePreference(details.timePreference, lang)}`,
     `📍 *${t.deliveryMethod}:* ${zone.name[lang]}`,
     `🚚 *${t.deliveryCost}:* ${deliveryFee === 0 ? t.freeWord : `${deliveryFee} TL`}`,
     `💵 *${t.subtotal}:* ${subtotal} TL`,
@@ -300,6 +374,7 @@ export function buildCateringWhatsAppMessage(
     `🍲 *${t.requestedDishes}:*\n${allDishesParts.join("\n")}`,
     "━━━━━━━━━━━━━━━━━━━━",
     `📅 *${t.pickupDate}:* ${formatReadableDate(details.eventDate, lang)}`,
+    `⏰ *${t.pickupTime}:* ${formatTimePreference(details.timePreference, lang)}`,
     `📍 *${t.deliveryMethod}:* ${zone.name[lang]}`,
     `🚚 *${t.deliveryCost}:* ${deliveryFee === 0 ? t.freeWord : `${deliveryFee} TL`}`,
     `💰 *${t.finalTotal}:* *${totalWithDelivery}*`,

@@ -53,10 +53,20 @@ export interface DeliveryZone {
   fee: number;
 }
 
+export type PickupTimeMode = "exact" | "range";
+
+export interface PickupTimePreference {
+  mode: PickupTimeMode;
+  exactTime: string; // HH:MM (24h)
+  fromTime: string; // HH:MM (24h)
+  toTime: string; // HH:MM (24h)
+}
+
 export interface RegularOrderDetails {
   customerName: string;
   customerWhatsapp: string;
   pickupDate: string; // YYYY-MM-DD
+  timePreference: PickupTimePreference;
   deliveryZoneId: DeliveryZoneId;
   notes: string;
 }
@@ -69,6 +79,7 @@ export interface CateringOrderDetails {
   selectedDishes: string[];
   customDishes: string;
   eventDate: string; // YYYY-MM-DD
+  timePreference: PickupTimePreference;
   deliveryZoneId: DeliveryZoneId;
   notes: string;
 }

@@ -20,9 +20,11 @@ import {
   getMinCateringDate,
   getUpcomingDates,
   isDateOnOrAfter,
+  isTimePreferenceValid,
 } from "@/lib/booking";
 import { useIsClient } from "@/lib/useIsClient";
-import { DeliveryZoneId } from "@/types/kitchen";
+import { DeliveryZoneId, PickupTimePreference } from "@/types/kitchen";
+import { TimePreferenceSelector } from "./TimePreferenceSelector";
 import { WhatsAppConfirmModal } from "./WhatsAppConfirmModal";
 
 const GUEST_PRESETS = [6, 10, 15, 20, 30, 50];
@@ -54,6 +56,12 @@ export function CateringSection() {
     (!minCateringDate || isDateOnOrAfter(selectedEventDate, minCateringDate))
       ? selectedEventDate
       : minCateringDate;
+  const [timePreference, setTimePreference] = useState<PickupTimePreference>({
+    mode: "exact",
+    exactTime: "15:00",
+    fromTime: "14:00",
+    toTime: "16:00",
+  });
   const [deliveryZoneId, setDeliveryZoneId] =
     useState<DeliveryZoneId>("orman_park");
   const [customerName, setCustomerName] = useState<string>("");
@@ -94,6 +102,10 @@ export function CateringSection() {
       setErrorMsg(t.catering.validation.dateMin48h);
       return;
     }
+    if (!isTimePreferenceValid(timePreference)) {
+      setErrorMsg(t.catering.validation.timeRangeInvalid);
+      return;
+    }
     if (!customerName.trim()) {
       setErrorMsg(t.catering.validation.nameRequired);
       return;
@@ -113,6 +125,7 @@ export function CateringSection() {
         selectedDishes,
         customDishes,
         eventDate,
+        timePreference,
         deliveryZoneId,
         notes,
       },
@@ -310,8 +323,8 @@ export function CateringSection() {
                 </div>
               </div>
 
-              {/* Mandatory 48-Hour Calendar */}
-              <div className="p-4 rounded-2xl bg-parchment/70 border border-border-warm space-y-2.5">
+              {/* Mandatory 48-Hour Calendar + Time Preference */}
+              <div className="p-4 rounded-2xl bg-parchment/70 border border-border-warm space-y-3">
                 <label
                   htmlFor="catering-event-date"
                   className="block text-xs sm:text-sm font-extrabold text-olive"
@@ -325,7 +338,7 @@ export function CateringSection() {
                   required
                   value={eventDate}
                   onChange={(e) => setSelectedEventDate(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface border border-border-warm text-sm font-bold text-ink focus:outline-none focus:border-olive"
+                  className="w-full px-4 py-3 rounded-xl bg-surface border border-border-warm text-base sm:text-sm font-bold text-ink focus:outline-none focus:border-olive"
                 />
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-1">
                   {quickCateringDates.map((dtStr) => {
@@ -355,6 +368,12 @@ export function CateringSection() {
                 <p className="text-[11px] font-semibold text-terracotta">
                   {t.catering.rule48Helper}
                 </p>
+
+                <TimePreferenceSelector
+                  value={timePreference}
+                  onChange={setTimePreference}
+                  idPrefix="catering-time"
+                />
               </div>
 
               {/* Delivery Zone */}
@@ -371,7 +390,7 @@ export function CateringSection() {
                   onChange={(e) =>
                     setDeliveryZoneId(e.target.value as DeliveryZoneId)
                   }
-                  className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-sm font-bold text-ink focus:outline-none focus:border-olive"
+                  className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm font-bold text-ink focus:outline-none focus:border-olive"
                 >
                   {DELIVERY_ZONES.map((z) => (
                     <option key={z.id} value={z.id}>
@@ -400,7 +419,7 @@ export function CateringSection() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder={t.catering.namePlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-border-warm text-sm text-ink focus:outline-none focus:border-olive"
+                    className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm text-ink focus:outline-none focus:border-olive"
                   />
                 </div>
 
@@ -419,7 +438,7 @@ export function CateringSection() {
                     value={customerWhatsapp}
                     onChange={(e) => setCustomerWhatsapp(e.target.value)}
                     placeholder={t.catering.whatsappPlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-border-warm text-sm text-ink text-start focus:outline-none focus:border-olive"
+                    className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm text-ink text-start focus:outline-none focus:border-olive"
                   />
                 </div>
               </div>
@@ -437,7 +456,7 @@ export function CateringSection() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t.catering.notesPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-border-warm text-sm text-ink focus:outline-none focus:border-olive resize-none"
+                  className="w-full px-3.5 py-3 rounded-xl bg-cream border border-border-warm text-base sm:text-sm text-ink focus:outline-none focus:border-olive resize-none"
                 />
               </div>
 
